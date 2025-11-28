@@ -1,0 +1,127 @@
+.led-matrix-section {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-lg);
+}
+
+.section-title {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    color: var(--color-blue);
+    /* Green primary color */
+    margin: 0;
+    letter-spacing: -0.02em;
+    text-align: center;
+}
+
+.section-subtitle {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    margin: 0;
+    line-height: 1.4;
+    text-align: center;
+    max-width: 400px;
+}
+
+.led-matrix-wrapper {
+    width: 100%;
+    max-width: 600px;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 20, 25, 0.9);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--color-border);
+    position: relative;
+}
+
+
+
+.led-matrix {
+    display: grid;
+    gap: 3px;
+    width: 100%;
+    height: 100%;
+    padding: var(--spacing-sm);
+    position: relative;
+}
+
+/* Demarcation lines for 4 8x8 matrices - FIXED POSITIONING */
+.demarcation-line {
+    pointer-events: none;
+    z-index: 5;
+    background: linear-gradient(135deg, var(--color-cyan), var(--color-blue));
+    opacity: 0.6;
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+}
+
+.demarcation-horizontal {
+    position: absolute;
+    height: 2px;
+    width: calc(100% - var(--spacing-sm) * 2);
+    top: 50%;
+    left: var(--spacing-sm);
+    transform: translateY(-50%);
+}
+
+.demarcation-vertical {
+    position: absolute;
+    width: 2px;
+    height: calc(100% - var(--spacing-sm) * 2);
+    left: 50%;
+    top: var(--spacing-sm);
+    transform: translateX(-50%);
+}
+
+.led {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    position: relative;
+    z-index: 2;
+}
+
+.led-off {
+    background: radial-gradient(circle, #1a3540 0%, #0f1f28 100%);
+    border: 1px solid #0a1520;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.led-on {
+    background: radial-gradient(circle, #34d399 0%, #10b981 60%, #059669 100%);
+    border: 1px solid #6ee7b7;
+    box-shadow:
+        0 0 4px rgba(16, 185, 129, 0.6),
+        0 0 8px rgba(16, 185, 129, 0.3),
+        inset 0 0 2px rgba(255, 255, 255, 0.2);
+}
+
+.led:hover {
+    transform: scale(1.15);
+    z-index: 10;
+}
+
+.led-off:hover {
+    background: radial-gradient(circle, #2a4550 0%, #1a3540 100%);
+    box-shadow:
+        inset 0 1px 2px rgba(0, 0, 0, 0.5),
+        0 2px 8px rgba(16, 185, 129, 0.2);
+}
+
+.led-on:hover {
+    box-shadow:
+        0 0 12px rgba(16, 185, 129, 0.9),
+        0 0 20px rgba(16, 185, 129, 0.5),
+        0 0 30px rgba(16, 185, 129, 0.3),
+        inset 0 0 8px rgba(255, 255, 255, 0.4);
+}

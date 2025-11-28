@@ -1,0 +1,79 @@
+.animation-section {
+    width: 100%;
+}
+
+.animation-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background: linear-gradient(135deg, rgba(15, 20, 25, 0.6) 0%, rgba(19, 19, 26, 0.6) 100%);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+}
+
+.play-button {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(16, 185, 129, 0.1);
+    /* Very light transparent green */
+    border: 1px solid var(--color-blue);
+    color: var(--color-blue);
+    font-size: var(--font-size-xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-base);
+    flex-shrink: 0;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.1);
+}
+
+.play-button:hover {
+    transform: scale(1.05);
+    background: var(--color-blue);
+    color: white;
+    box-shadow: 0 0 15px var(--color-blue-glow);
+}
+
+.play-button.playing {
+    background: rgba(59, 130, 246, 0.1);
+    /* Light transparent blue for pause state */
+    border-color: var(--color-green);
+    /* Secondary color (Blue) */
+    color: var(--color-green);
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.1);
+}
+
+.play-button.playing:hover {
+    background: var(--color-green);
+    color: white;
+    box-shadow: 0 0 15px var(--color-green-glow);
+}
+
+.speed-control-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.speed-control-wrapper label {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.speed-slider {
+    width: 100%;
+}
+
+.speed-value {
+    font-size: var(--font-size-sm);
+    color: var(--color-blue-bright);
+    font-weight: 700;
+    text-align: right;
+}

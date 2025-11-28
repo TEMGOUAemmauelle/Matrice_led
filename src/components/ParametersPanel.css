@@ -1,0 +1,122 @@
+.parameters-panel {
+    background: linear-gradient(135deg, rgba(15, 15, 21, 0.95) 0%, rgba(19, 19, 26, 0.95) 100%);
+    border-left: 1px solid var(--color-border);
+    padding: var(--spacing-lg);
+    overflow-y: auto;
+    height: 100%;
+    position: relative;
+}
+
+.parameters-panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: radial-gradient(circle at 100% 50%, rgba(168, 85, 247, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.speed-control {
+    margin-top: var(--spacing-md);
+    position: relative;
+    z-index: 1;
+}
+
+.speed-control label {
+    display: block;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.speed-input {
+    margin-top: var(--spacing-sm);
+    text-align: center;
+    font-weight: 600;
+}
+
+.checkbox-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    position: relative;
+    z-index: 1;
+}
+
+.offset-control {
+    margin-top: var(--spacing-md);
+    position: relative;
+    z-index: 1;
+}
+
+.offset-control label {
+    display: block;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.memory-control {
+    margin-bottom: var(--spacing-md);
+    position: relative;
+    z-index: 1;
+}
+
+.memory-control label {
+    display: block;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.generate-btn {
+    margin: var(--spacing-lg) 0;
+    font-size: var(--font-size-lg);
+    padding: var(--spacing-lg);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    position: relative;
+    overflow: hidden;
+}
+
+.generate-btn::after {
+    content: '⚡';
+    position: absolute;
+    right: var(--spacing-lg);
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: var(--font-size-xl);
+    opacity: 0.8;
+    animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.project-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    position: relative;
+    z-index: 1;
+}
+
+.playing {
+    background: linear-gradient(135deg, var(--color-green) 0%, var(--color-green-hover) 100%);
+    border-color: var(--color-green);
+    box-shadow: var(--shadow-glow-green);
+    animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.playing:hover {
+    background: linear-gradient(135deg, var(--color-green-hover) 0%, var(--color-green-bright) 100%);
+    border-color: var(--color-green-bright);
+}

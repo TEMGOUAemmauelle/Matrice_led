@@ -1,0 +1,620 @@
+/* ============================================
+   MATRIX STUDIO - MODERN DESIGN SYSTEM
+   Enhanced Dark Theme for LED EEPROM Generator
+   ============================================ */
+
+:root {
+  /* Color Palette - Enhanced Dark Theme */
+  --color-bg-primary: #0a0a0f;
+  --color-bg-secondary: #13131a;
+  --color-bg-tertiary: #1c1c26;
+  --color-bg-panel: #0f0f15;
+  --color-bg-elevated: #1a1a24;
+
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #b4b4c8;
+  --color-text-muted: #6b6b7f;
+
+  --color-border: #2a2a38;
+  --color-border-light: #3a3a4a;
+  --color-border-glow: #4a4a5f;
+
+  /* Vibrant Accent Colors */
+  --color-blue: #10b981;
+  /* Now Green */
+  --color-blue-hover: #34d399;
+  --color-blue-glow: rgba(16, 185, 129, 0.4);
+  --color-blue-bright: #6ee7b7;
+
+  --color-green: #3b82f6;
+  /* Now Blue (Secondary) */
+  --color-green-hover: #60a5fa;
+  --color-green-glow: rgba(59, 130, 246, 0.4);
+  --color-green-bright: #93c5fd;
+
+  --color-red: #ef4444;
+  --color-red-hover: #f87171;
+  --color-red-glow: rgba(239, 68, 68, 0.4);
+
+  --color-purple: #a855f7;
+  --color-purple-glow: rgba(168, 85, 247, 0.4);
+
+  --color-cyan: #06b6d4;
+  --color-cyan-glow: rgba(6, 182, 212, 0.4);
+
+  /* LED Colors - Enhanced */
+  --color-led-off: #1a2f2a;
+  --color-led-on: #10b981;
+  --color-led-glow-inner: rgba(16, 185, 129, 0.8);
+  --color-led-glow-outer: rgba(16, 185, 129, 0.3);
+
+  /* Axis Colors */
+  --color-axis: #3b82f6;
+  --color-axis-glow: rgba(59, 130, 246, 0.5);
+
+  /* Typography */
+  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+
+  /* Spacing */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  /* Shadows - Enhanced */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.6);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.8);
+  --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.9);
+  --shadow-glow-blue: 0 0 20px var(--color-blue-glow), 0 0 40px var(--color-blue-glow);
+  --shadow-glow-green: 0 0 20px var(--color-green-glow), 0 0 40px var(--color-green-glow);
+  --shadow-glow-red: 0 0 20px var(--color-red-glow), 0 0 40px var(--color-red-glow);
+  --shadow-glow-purple: 0 0 20px var(--color-purple-glow), 0 0 40px var(--color-purple-glow);
+
+  /* Transitions */
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* ============================================
+   GLOBAL RESET & BASE STYLES
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+  color: var(--color-text-primary);
+  background: linear-gradient(135deg, #0a0a0f 0%, #13131a 50%, #0f0f15 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes slide-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes rotate-gradient {
+  0% {
+    filter: hue-rotate(0deg);
+  }
+
+  100% {
+    filter: hue-rotate(360deg);
+  }
+}
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: var(--font-size-2xl);
+}
+
+h2 {
+  font-size: var(--font-size-xl);
+}
+
+h3 {
+  font-size: var(--font-size-lg);
+}
+
+p {
+  margin: 0;
+}
+
+/* ============================================
+   BUTTONS - ENHANCED
+   ============================================ */
+
+button {
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  background: linear-gradient(135deg, var(--color-bg-tertiary) 0%, var(--color-bg-secondary) 100%);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  outline: none;
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.02em;
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+button:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+button:hover {
+  background: linear-gradient(135deg, var(--color-bg-elevated) 0%, var(--color-bg-tertiary) 100%);
+  border-color: var(--color-border-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+button:disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Button Variants - Enhanced */
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-blue) 0%, var(--color-blue-hover) 100%);
+  border-color: var(--color-blue);
+  color: white;
+  box-shadow: 0 4px 15px var(--color-blue-glow);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--color-blue-hover) 0%, var(--color-blue-bright) 100%);
+  border-color: var(--color-blue-bright);
+  box-shadow: var(--shadow-glow-blue);
+  transform: translateY(-3px) scale(1.02);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, var(--color-green) 0%, var(--color-green-hover) 100%);
+  border-color: var(--color-green);
+  color: white;
+  font-weight: 700;
+  box-shadow: 0 4px 15px var(--color-green-glow);
+}
+
+.btn-success:hover {
+  background: linear-gradient(135deg, var(--color-green-hover) 0%, var(--color-green-bright) 100%);
+  border-color: var(--color-green-bright);
+  box-shadow: var(--shadow-glow-green);
+  transform: translateY(-3px) scale(1.02);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, var(--color-red) 0%, var(--color-red-hover) 100%);
+  border-color: var(--color-red);
+  color: white;
+  box-shadow: 0 4px 15px var(--color-red-glow);
+}
+
+.btn-danger:hover {
+  background: linear-gradient(135deg, var(--color-red-hover) 0%, #fca5a5 100%);
+  border-color: var(--color-red-hover);
+  box-shadow: var(--shadow-glow-red);
+  transform: translateY(-3px) scale(1.02);
+}
+
+.btn-sm {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: var(--font-size-xs);
+}
+
+.btn-lg {
+  padding: var(--spacing-md) var(--spacing-lg);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+}
+
+.btn-block {
+  width: 100%;
+  display: block;
+}
+
+/* ============================================
+   INPUTS - ENHANCED
+   ============================================ */
+
+input[type="text"],
+input[type="number"],
+select {
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: linear-gradient(135deg, var(--color-bg-secondary) 0%, var(--color-bg-tertiary) 100%);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  outline: none;
+  transition: all var(--transition-base);
+  width: 100%;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus {
+  border-color: var(--color-blue);
+  box-shadow: 0 0 0 3px var(--color-blue-glow), 0 0 20px var(--color-blue-glow);
+  background: var(--color-bg-elevated);
+}
+
+input[type="range"] {
+  width: 100%;
+  height: 8px;
+  background: linear-gradient(90deg, var(--color-bg-tertiary) 0%, var(--color-bg-secondary) 100%);
+  border-radius: var(--radius-sm);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(135deg, var(--color-blue) 0%, var(--color-blue-bright) 100%);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  box-shadow: 0 2px 10px var(--color-blue-glow);
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  background: linear-gradient(135deg, var(--color-blue-hover) 0%, var(--color-cyan) 100%);
+  box-shadow: var(--shadow-glow-blue);
+  transform: scale(1.2);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(135deg, var(--color-blue) 0%, var(--color-blue-bright) 100%);
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+  transition: all var(--transition-base);
+  box-shadow: 0 2px 10px var(--color-blue-glow);
+}
+
+input[type="range"]::-moz-range-thumb:hover {
+  background: linear-gradient(135deg, var(--color-blue-hover) 0%, var(--color-cyan) 100%);
+  box-shadow: var(--shadow-glow-blue);
+  transform: scale(1.2);
+}
+
+/* ============================================
+   CHECKBOXES - ENHANCED
+   ============================================ */
+
+.checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  cursor: pointer;
+  user-select: none;
+  padding: var(--spacing-xs) 0;
+  transition: all var(--transition-base);
+}
+
+.checkbox-wrapper:hover {
+  transform: translateX(3px);
+}
+
+.checkbox-wrapper input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: var(--color-blue);
+  transition: all var(--transition-base);
+}
+
+.checkbox-wrapper input[type="checkbox"]:checked {
+  filter: drop-shadow(0 0 5px var(--color-blue-glow));
+}
+
+.checkbox-wrapper label {
+  cursor: pointer;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  transition: color var(--transition-base);
+}
+
+.checkbox-wrapper:hover label {
+  color: var(--color-text-primary);
+}
+
+/* ============================================
+   PANELS & SECTIONS - ENHANCED
+   ============================================ */
+
+.panel {
+  background: linear-gradient(135deg, var(--color-bg-panel) 0%, var(--color-bg-secondary) 100%);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.03), transparent);
+  animation: shimmer 3s infinite;
+}
+
+.panel-header {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--color-blue);
+  /* Green primary */
+  margin-bottom: var(--spacing-md);
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 2px solid var(--color-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.section {
+  margin-bottom: var(--spacing-lg);
+  animation: slide-in-up 0.5s ease-out;
+}
+
+.section:last-child {
+  margin-bottom: 0;
+}
+
+.section-header {
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: #ffffff;
+  /* White as requested */
+  margin-bottom: var(--spacing-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.section-title {
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--color-blue);
+  /* Green primary */
+  margin-bottom: var(--spacing-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+.text-secondary {
+  color: var(--color-text-secondary);
+}
+
+.mb-sm {
+  margin-bottom: var(--spacing-sm);
+}
+
+.mb-md {
+  margin-bottom: var(--spacing-md);
+}
+
+.mb-lg {
+  margin-bottom: var(--spacing-lg);
+}
+
+.mt-sm {
+  margin-top: var(--spacing-sm);
+}
+
+.mt-md {
+  margin-top: var(--spacing-md);
+}
+
+.mt-lg {
+  margin-top: var(--spacing-lg);
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.gap-sm {
+  gap: var(--spacing-sm);
+}
+
+.gap-md {
+  gap: var(--spacing-md);
+}
+
+.gap-lg {
+  gap: var(--spacing-lg);
+}
+
+/* ============================================
+   SCROLLBAR STYLING - ENHANCED
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, var(--color-blue) 0%, var(--color-purple) 100%);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-base);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, var(--color-blue-hover) 0%, var(--color-purple) 100%);
+  box-shadow: 0 0 10px var(--color-blue-glow);
+}
