@@ -1,198 +1,183 @@
-.floating-tools-container {
+.directional-tools-panel {
     position: absolute;
     right: 20px;
     top: 40%;
-    /* Moved higher up */
     transform: translateY(-50%);
-    z-index: 100;
-    display: flex;
-    flex-direction: row-reverse;
-    align-items: flex-start;
-    gap: var(--spacing-sm);
-}
-
-.floating-toggle-btn {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: rgba(16, 185, 129, 0.1);
-    /* Very light transparent green */
-    border: 1px solid var(--color-blue);
-    color: var(--color-blue);
-    font-size: 1.2rem;
-    cursor: pointer;
-    box-shadow: 0 0 10px rgba(16, 185, 129, 0.1);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all var(--transition-base);
-    z-index: 101;
-    backdrop-filter: blur(4px);
-}
-
-.floating-toggle-btn:hover,
-.floating-tools-container.open .floating-toggle-btn {
-    background: var(--color-blue);
-    color: white;
-    box-shadow: 0 0 15px var(--color-blue-glow);
-    transform: scale(1.05);
-}
-
-.floating-content {
-    background: rgba(15, 20, 25, 0.95);
-    backdrop-filter: blur(10px);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    padding: var(--spacing-xs);
-    /* Smaller padding */
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-xs);
-    /* Smaller gap */
-    width: 140px;
-    /* Smaller width */
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-
-    /* Animation state */
-    opacity: 0;
-    transform: translateX(10px) scale(0.95);
-    pointer-events: none;
-    transition: all var(--transition-base);
-    transform-origin: right center;
-    margin-right: var(--spacing-sm);
+    gap: 12px;
+    padding: 10px;
+    background: rgba(26, 31, 46, 0.6);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    width: fit-content;
+    z-index: 100;
 }
 
-.floating-tools-container.open .floating-content {
-    opacity: 1;
-    transform: translateX(0) scale(1);
-    pointer-events: all;
-}
-
-.floating-tools-container.open .floating-toggle-btn {
-    background: var(--color-bg-tertiary);
-    border: 1px solid var(--color-border);
-    transform: rotate(90deg);
-}
-
-.floating-header {
-    font-size: var(--font-size-xs);
-    /* Smaller font */
-    font-weight: 700;
-    color: white;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    text-align: center;
-    margin: 0;
-    padding-bottom: var(--spacing-xs);
-    border-bottom: 1px solid var(--color-border);
-}
-
-/* Reusing existing styles for buttons */
-.rotation-row,
-.mirror-row {
+.tools-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--spacing-xs);
+    grid-template-columns: repeat(3, 48px);
+    grid-template-rows: repeat(3, 48px);
+    gap: 6px;
 }
 
-.tool-btn {
-    padding: var(--spacing-sm);
-    /* Smaller padding */
-    font-size: var(--font-size-xs);
-    font-weight: 600;
-    border-radius: var(--radius-md);
-}
-
-.rotate-btn {
-    font-size: var(--font-size-lg);
-    /* Smaller icon */
-    background: linear-gradient(135deg, var(--color-bg-tertiary) 0%, var(--color-bg-secondary) 100%);
-    border: 1px solid var(--color-border);
-    color: var(--color-text-primary);
+.tool-grid-btn {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #2a2f42 0%, #1e2332 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 18px;
+    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all var(--transition-base);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    position: relative;
 }
 
-.rotate-btn:hover {
-    background: linear-gradient(135deg, var(--color-blue) 0%, var(--color-blue-hover) 100%);
+.tool-grid-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tool-grid-btn:hover::before {
+    opacity: 1;
+}
+
+.tool-grid-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    border-color: rgba(255, 255, 255, 0.3);
     color: white;
-    border-color: var(--color-blue-bright);
+}
+
+.tool-grid-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Rotate buttons special styling */
+.tool-grid-btn.rotate-left:hover,
+.tool-grid-btn.rotate-right:hover {
+    color: var(--color-blue);
+    border-color: var(--color-blue);
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, #1e2332 100%);
+}
+
+/* Arrow buttons special styling */
+.tool-grid-btn.arrow-up:hover,
+.tool-grid-btn.arrow-down:hover,
+.tool-grid-btn.arrow-left:hover,
+.tool-grid-btn.arrow-right:hover {
+    color: var(--color-cyan);
+    border-color: var(--color-cyan);
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.15) 0%, #1e2332 100%);
+}
+
+.tool-grid-center {
+    background: linear-gradient(135deg, #13151f 0%, #1a1d2e 100%);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    position: relative;
+}
+
+.tool-grid-center::after {
+    content: '';
+    position: absolute;
+    inset: 25%;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+.tool-grid-empty {
+    background: transparent;
+}
+
+/* Mirror controls */
+.mirror-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .mirror-btn {
-    background: var(--color-bg-tertiary);
-    font-size: 0.7rem;
-    /* Smaller font */
+    padding: 8px 12px;
+    background: linear-gradient(135deg, #2a2f42 0%, #1e2332 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    border: 1px solid var(--color-border);
-    color: var(--color-text-primary);
-    transition: all var(--transition-base);
 }
 
 .mirror-btn:hover {
-    background: rgba(16, 185, 129, 0.15);
-    color: white;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, #1e2332 100%);
     border-color: var(--color-blue);
-}
-
-.direction-pad {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(3, 1fr);
-    gap: 2px;
-    /* Tighter gap */
-    margin: 0 auto;
-    width: 100%;
-}
-
-.dir-btn {
-    aspect-ratio: 1;
-    font-size: var(--font-size-lg);
-    /* Smaller icon */
-    padding: var(--spacing-xs);
-    background: var(--color-bg-tertiary);
-    border: 1px solid var(--color-border);
-    color: var(--color-text-primary);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: var(--radius-md);
-    transition: all var(--transition-base);
-}
-
-.dir-btn:hover {
-    background: rgba(16, 185, 129, 0.15);
     color: white;
-    border-color: var(--color-blue);
+    transform: translateY(-1px);
 }
 
-.dir-up {
-    grid-column: 2;
-    grid-row: 1;
+.mirror-btn:active {
+    transform: translateY(0);
 }
 
-.dir-left {
-    grid-column: 1;
-    grid-row: 2;
+/* Smooth animation on load */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-.dir-center {
-    grid-column: 2;
-    grid-row: 2;
-    background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, var(--color-bg-secondary) 100%);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
+.directional-tools-panel {
+    animation: fadeInUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.dir-right {
-    grid-column: 3;
-    grid-row: 2;
+.tool-grid-btn {
+    animation: fadeInUp 0.3s cubic-bezier(0.4, 0, 0.2, 1) backwards;
 }
 
-.dir-down {
-    grid-column: 2;
-    grid-row: 3;
+.tool-grid-btn:nth-child(1) {
+    animation-delay: 0.05s;
+}
+
+.tool-grid-btn:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.tool-grid-btn:nth-child(3) {
+    animation-delay: 0.15s;
+}
+
+.tool-grid-btn:nth-child(4) {
+    animation-delay: 0.2s;
+}
+
+.tool-grid-btn:nth-child(6) {
+    animation-delay: 0.25s;
+}
+
+.tool-grid-btn:nth-child(8) {
+    animation-delay: 0.3s;
 }

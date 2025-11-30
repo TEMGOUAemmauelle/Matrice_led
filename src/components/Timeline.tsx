@@ -1,26 +1,20 @@
 import React from 'react';
 import './Timeline.css';
 
-interface Frame {
-  id: number;
-  name: string;
-  matrix: boolean[][];
-}
+import type { Frame } from '../types';
 
 interface TimelineProps {
   frames: Frame[];
   currentFrameIndex: number;
   onFrameSelect: (index: number) => void;
-  onAddFrame: () => void;
-  onDeleteFrame: () => void;
+  onReorderFrames: (dragIndex: number, hoverIndex: number) => void;
 }
 
 const Timeline: React.FC<TimelineProps> = ({
   frames,
   currentFrameIndex,
   onFrameSelect,
-  onAddFrame,
-  onDeleteFrame,
+  onReorderFrames,
 }) => {
   // Render mini matrix preview
   const renderMiniMatrix = (matrix: boolean[][]) => {
@@ -40,6 +34,32 @@ const Timeline: React.FC<TimelineProps> = ({
     );
   };
 
+  const handleDragStart = (e: React.DragEvent<HTMLDivElement>, index: number) => {
+    e.dataTransfer.setData('text/plain', index.toString());
+    e.dataTransfer.effectAllowed = 'move';
+    // Add a class to the dragged element for styling
+    e.currentTarget.classList.add('dragging');
+  };
+
+  const handleDragEnd = (e: React.DragEvent<HTMLDivElement>) => {
+    e.currentTarget.classList.remove('dragging');
+  };
+
+  const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+  };
+
+  const handleDrop = (e: React.DragEvent<HTMLDivElement>, dropIndex: number) => {
+    e.preventDefault();
+    const dragIndexStr = e.dataTransfer.getData('text/plain');
+    const dragIndex = parseInt(dragIndexStr, 10);
+
+    if (dragIndex !== dropIndex) {
+      onReorderFrames(dragIndex, dropIndex);
+    }
+  };
+
   return (
     <div className="timeline-section">
       <h3 className="timeline-header">Timeline</h3>
@@ -50,24 +70,16 @@ const Timeline: React.FC<TimelineProps> = ({
             key={frame.id}
             className={`timeline-frame-box ${index === currentFrameIndex ? 'active' : ''}`}
             onClick={() => onFrameSelect(index)}
+            draggable
+            onDragStart={(e) => handleDragStart(e, index)}
+            onDragEnd={handleDragEnd}
+            onDragOver={handleDragOver}
+            onDrop={(e) => handleDrop(e, index)}
           >
             {renderMiniMatrix(frame.matrix)}
             <span className="frame-number">{index + 1}</span>
           </div>
         ))}
-
-        <button className="timeline-add-btn" onClick={onAddFrame} title="Ajouter une frame">
-          +
-        </button>
-
-        <button
-          className="timeline-delete-btn"
-          onClick={onDeleteFrame}
-          disabled={frames.length <= 1}
-          title="Supprimer la frame"
-        >
-          🗑
-        </button>
       </div>
     </div>
   );

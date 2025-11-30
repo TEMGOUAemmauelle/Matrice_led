@@ -28,6 +28,9 @@
     transition: all var(--transition-base);
     flex-shrink: 0;
     box-shadow: 0 0 10px rgba(16, 185, 129, 0.1);
+    outline: none;
+    padding: 0;
+    line-height: 1;
 }
 
 .play-button:hover {
@@ -35,6 +38,27 @@
     background: var(--color-blue);
     color: white;
     box-shadow: 0 0 15px var(--color-blue-glow);
+}
+
+.play-button:focus {
+    outline: none;
+}
+
+.play-button:active {
+    transform: scale(0.95);
+    background: var(--color-blue-hover);
+}
+
+.play-button::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.play-button {
+    text-align: center;
 }
 
 .play-button.playing {

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import './DirectionalTools.css';
 
 interface DirectionalToolsProps {
@@ -22,52 +22,45 @@ const DirectionalTools: React.FC<DirectionalToolsProps> = ({
     onMirrorX,
     onMirrorY,
 }) => {
-    const [isOpen, setIsOpen] = useState(false);
-
     return (
-        <div
-            className={`floating-tools-container ${isOpen ? 'open' : ''}`}
-            onMouseEnter={() => setIsOpen(true)}
-            onMouseLeave={() => setIsOpen(false)}
-        >
-            <button
-                className="floating-toggle-btn"
-                title="Outils"
-            >
-                ✥
-            </button>
+        <div className="directional-tools-panel">
+            <div className="tools-grid">
+                {/* Row 1: Rotate Left, Up, Rotate Right */}
+                <button className="tool-grid-btn rotate-left" onClick={onRotateLeft} title="Rotation gauche">
+                    ↺
+                </button>
+                <button className="tool-grid-btn arrow-up" onClick={onShiftUp} title="Haut">
+                    ↑
+                </button>
+                <button className="tool-grid-btn rotate-right" onClick={onRotateRight} title="Rotation droite">
+                    ↻
+                </button>
 
-            <div className="floating-content">
-                <h3 className="floating-header">Outils</h3>
+                {/* Row 2: Left, Empty Center, Right */}
+                <button className="tool-grid-btn arrow-left" onClick={onShiftLeft} title="Gauche">
+                    ←
+                </button>
+                <div className="tool-grid-center"></div>
+                <button className="tool-grid-btn arrow-right" onClick={onShiftRight} title="Droite">
+                    →
+                </button>
 
-                {/* Rotation buttons */}
-                <div className="rotation-row">
-                    <button className="tool-btn rotate-btn" onClick={onRotateLeft} title="Rotation gauche">
-                        ↺
-                    </button>
-                    <button className="tool-btn rotate-btn" onClick={onRotateRight} title="Rotation droite">
-                        ↻
-                    </button>
-                </div>
+                {/* Row 3: Empty, Down, Empty */}
+                <div className="tool-grid-empty"></div>
+                <button className="tool-grid-btn arrow-down" onClick={onShiftDown} title="Bas">
+                    ↓
+                </button>
+                <div className="tool-grid-empty"></div>
+            </div>
 
-                {/* Directional pad */}
-                <div className="direction-pad">
-                    <button className="dir-btn dir-up" onClick={onShiftUp} title="Haut">▲</button>
-                    <button className="dir-btn dir-left" onClick={onShiftLeft} title="Gauche">◄</button>
-                    <div className="dir-center"></div>
-                    <button className="dir-btn dir-right" onClick={onShiftRight} title="Droite">►</button>
-                    <button className="dir-btn dir-down" onClick={onShiftDown} title="Bas">▼</button>
-                </div>
-
-                {/* Mirror controls */}
-                <div className="mirror-row">
-                    <button className="tool-btn mirror-btn" onClick={onMirrorX}>
-                        Miroir X
-                    </button>
-                    <button className="tool-btn mirror-btn" onClick={onMirrorY}>
-                        Miroir Y
-                    </button>
-                </div>
+            {/* Mirror buttons */}
+            <div className="mirror-controls">
+                <button className="mirror-btn" onClick={onMirrorX} title="Miroir horizontal">
+                    Mirror X
+                </button>
+                <button className="mirror-btn" onClick={onMirrorY} title="Miroir vertical">
+                    Mirror Y
+                </button>
             </div>
         </div>
     );

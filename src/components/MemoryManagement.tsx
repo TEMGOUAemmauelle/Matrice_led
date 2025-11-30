@@ -1,10 +1,7 @@
 import React from 'react';
 import './MemoryManagement.css';
 
-interface MemoryConfig {
-    loopSize: number;
-    offset: number;
-}
+import type { MemoryConfig } from '../types';
 
 interface MemoryManagementProps {
     config: MemoryConfig;

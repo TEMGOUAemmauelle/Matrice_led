@@ -1,13 +1,7 @@
 import React from 'react';
 import './HardwareConfig.css';
 
-interface HardwareConfig {
-    invertBits: boolean;
-    invertPolarity: boolean;
-    flipXAxis: boolean;
-    flipYAxis: boolean;
-    offsetY: number;
-}
+import type { HardwareConfig } from '../types';
 
 interface HardwareConfigProps {
     config: HardwareConfig;
@@ -22,45 +16,45 @@ const HardwareConfigComponent: React.FC<HardwareConfigProps> = ({ config, onChan
             <div className="hardware-content">
                 <div className="config-item">
                     <label className="config-label">
+                        <span>Inverser Bits (D0↔D7)</span>
                         <input
                             type="checkbox"
                             checked={config.invertBits}
                             onChange={(e) => onChange({ ...config, invertBits: e.target.checked })}
                         />
-                        <span>Inverser Bits (D0↔D7)</span>
                     </label>
                 </div>
 
                 <div className="config-item">
                     <label className="config-label">
+                        <span>Inverser Polarité (Low)</span>
                         <input
                             type="checkbox"
                             checked={config.invertPolarity}
                             onChange={(e) => onChange({ ...config, invertPolarity: e.target.checked })}
                         />
-                        <span>Inverser Polarité (Low)</span>
                     </label>
                 </div>
 
                 <div className="config-item">
                     <label className="config-label">
+                        <span>Flip Horizontal (X)</span>
                         <input
                             type="checkbox"
                             checked={config.flipXAxis}
                             onChange={(e) => onChange({ ...config, flipXAxis: e.target.checked })}
                         />
-                        <span>Flip Horizontal (X)</span>
                     </label>
                 </div>
 
                 <div className="config-item">
                     <label className="config-label">
+                        <span>Flip Vertical (Y)</span>
                         <input
                             type="checkbox"
                             checked={config.flipYAxis}
                             onChange={(e) => onChange({ ...config, flipYAxis: e.target.checked })}
                         />
-                        <span>Flip Vertical (Y)</span>
                     </label>
                 </div>
 

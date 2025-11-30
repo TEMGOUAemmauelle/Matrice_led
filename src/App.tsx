@@ -1,11 +1,15 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import './App.css';
 import LEDMatrix from './components/LEDMatrix';
 import Timeline from './components/Timeline';
 import AnimationControls from './components/AnimationControls';
 import DirectionalTools from './components/DirectionalTools';
+import MatrixToolbar from './components/MatrixToolbar';
 import HardwareConfigComponent from './components/HardwareConfig';
 import MemoryManagement from './components/MemoryManagement';
+import HelpModal from './components/HelpModal';
+import ConfirmDialog from './components/ConfirmDialog';
+import JSZip from 'jszip';
 import {
   createEmptyMatrix,
   copyMatrix,
@@ -17,14 +21,9 @@ import {
   shiftRight,
   applyFlipX,
   applyFlipY,
-  MATRIX_SIZE
+  generateEEPROMBinaries
 } from './utils/matrixUtils';
-import {
-  generateEEPROMBinaries,
-  type Frame,
-  type HardwareConfig,
-  type MemoryConfig
-} from './utils/eepromGenerator';
+import type { Frame, HardwareConfig, MemoryConfig } from './types';
 
 /**
  * Configuration de l'animation
@@ -66,6 +65,15 @@ function App() {
     offset: 0     // Décalage mémoire
   });
 
+  // État du modal d'aide
+  const [isHelpOpen, setIsHelpOpen] = useState(false);
+
+  // État de la confirmation de suppression
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
+
+  // État de notification
+  const [notification, setNotification] = useState<{ message: string; show: boolean }>({ message: '', show: false });
+
   // Boucle d'animation
   useEffect(() => {
     if (!animationConfig.isPlaying || frames.length <= 1) return;
@@ -89,26 +97,48 @@ function App() {
   }, [frames]);
 
   // Gestion des Frames : Dupliquer
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const handleDuplicateFrame = useCallback(() => {
-    const currentFrame = frames[currentFrameIndex];
+  const handleDuplicateFrame = useCallback((index: number) => {
+    const frameToDuplicate = frames[index];
     const newFrame: Frame = {
       id: Date.now(),
       name: `Frame ${frames.length + 1}`,
-      matrix: copyMatrix(currentFrame.matrix)
+      matrix: copyMatrix(frameToDuplicate.matrix)
     };
     const newFrames = [...frames];
-    newFrames.splice(currentFrameIndex + 1, 0, newFrame);
+    newFrames.splice(index + 1, 0, newFrame);
     setFrames(newFrames);
-    setCurrentFrameIndex(currentFrameIndex + 1);
+    setCurrentFrameIndex(index + 1);
+  }, [frames]);
+
+  // Gestion des Frames : Réorganiser
+  const handleReorderFrames = useCallback((dragIndex: number, hoverIndex: number) => {
+    const newFrames = [...frames];
+    const [draggedFrame] = newFrames.splice(dragIndex, 1);
+    newFrames.splice(hoverIndex, 0, draggedFrame);
+    setFrames(newFrames);
+
+    // Ajuster l'index courant si nécessaire
+    if (currentFrameIndex === dragIndex) {
+      setCurrentFrameIndex(hoverIndex);
+    } else if (currentFrameIndex === hoverIndex && dragIndex < hoverIndex) {
+      setCurrentFrameIndex(currentFrameIndex - 1);
+    } else if (currentFrameIndex === hoverIndex && dragIndex > hoverIndex) {
+      setCurrentFrameIndex(currentFrameIndex + 1);
+    }
   }, [frames, currentFrameIndex]);
 
   // Gestion des Frames : Supprimer
   const handleDeleteFrame = useCallback(() => {
     if (frames.length <= 1) return;
+    setConfirmDeleteOpen(true);
+  }, [frames.length]);
+
+  // Confirmation de suppression
+  const confirmDelete = useCallback(() => {
     const newFrames = frames.filter((_, index) => index !== currentFrameIndex);
     setFrames(newFrames);
     setCurrentFrameIndex(Math.min(currentFrameIndex, newFrames.length - 1));
+    setConfirmDeleteOpen(false);
   }, [frames, currentFrameIndex]);
 
   // Manipulation de la Matrice LED (Allumer/Éteindre)
@@ -170,33 +200,60 @@ function App() {
   }, [frames, currentFrameIndex]);
 
   // Opérations Fichiers : Générer Binaires EEPROM
-  const handleGenerate = useCallback(() => {
-    generateEEPROMBinaries(frames, hardwareConfig, memoryConfig);
+  const handleGenerateBinary = useCallback(() => {
+    const { binaryData, metadata } = generateEEPROMBinaries(frames, hardwareConfig, memoryConfig);
+    console.log('Binary generated:', { binaryData, metadata });
+
+    // Afficher notification de succès
+    setNotification({ message: '✓ Fichier binaire généré avec succès !', show: true });
+    setTimeout(() => setNotification({ message: '', show: false }), 3000);
   }, [frames, hardwareConfig, memoryConfig]);
 
-  // Opérations Fichiers : Sauvegarder Projet JSON
-  const handleSaveProject = useCallback(() => {
-    const projectData = {
-      version: '1.0',
-      matrixSize: MATRIX_SIZE,
-      frames: frames.map(frame => ({
-        id: frame.id,
-        name: frame.name,
-        matrix: frame.matrix
-      })),
-      hardwareConfig,
-      memoryConfig,
-      animationConfig
-    };
+  // Opérations Fichiers  // Sauvegarde du projet (Export ZIP avec JSON + binaires)
+  const handleSaveProject = useCallback(async () => {
+    try {
+      const zip = new JSZip();
 
-    const dataStr = JSON.stringify(projectData, null, 2);
-    const dataBlob = new Blob([dataStr], { type: 'application/json' });
-    const url = URL.createObjectURL(dataBlob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `matrix-studio-projet-${Date.now()}.json`;
-    link.click();
-    URL.revokeObjectURL(url);
+      // 1. Ajouter le fichier JSON du projet
+      const projectData = {
+        version: '1.0',
+        exportDate: new Date().toISOString(),
+        frames: frames.map(frame => ({
+          id: frame.id,
+          name: frame.name,
+          matrix: frame.matrix
+        })),
+        hardwareConfig,
+        memoryConfig,
+        animationConfig
+      };
+      zip.file('project.json', JSON.stringify(projectData, null, 2));
+
+      // 2. Générer et ajouter les fichiers binaires
+      const { binaryData, metadata } = generateEEPROMBinaries(frames, hardwareConfig, memoryConfig);
+
+      if (binaryData && binaryData.length > 0) {
+        zip.file('eeprom.bin', new Uint8Array(binaryData));
+        zip.file('metadata.txt', metadata);
+      }
+
+      // 3. Générer le ZIP et télécharger
+      const blob = await zip.generateAsync({ type: 'blob' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `matrix-studio-projet-${Date.now()}.zip`;
+      link.click();
+      URL.revokeObjectURL(url);
+
+      // Afficher notification de succès
+      setNotification({ message: '✓ Projet sauvegardé avec succès !', show: true });
+      setTimeout(() => setNotification({ message: '', show: false }), 3000);
+    } catch (error) {
+      console.error('Erreur lors de la sauvegarde:', error);
+      setNotification({ message: '✗ Erreur lors de la sauvegarde', show: true });
+      setTimeout(() => setNotification({ message: '', show: false }), 3000);
+    }
   }, [frames, hardwareConfig, memoryConfig, animationConfig]);
 
   return (
@@ -208,9 +265,30 @@ function App() {
         </div>
 
         {/* Bouton Sauvegarder dans le header */}
-        <button className="header-save-btn" onClick={handleSaveProject} title="Sauvegarder le projet (JSON)">
-          💾 Sauvegarder
-        </button>
+        <div style={{ display: 'flex', gap: '10px' }}>
+          <button
+            className="header-help-btn"
+            onClick={() => setIsHelpOpen(true)}
+            title="Aide"
+            style={{
+              background: 'transparent',
+              border: '1px solid var(--color-border)',
+              fontSize: '1.2rem',
+              padding: '0.5rem',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: '40px',
+              height: '40px',
+              borderRadius: '50%'
+            }}
+          >
+            ?
+          </button>
+          <button className="header-save-btn" onClick={handleSaveProject} title="Sauvegarder le projet (JSON)">
+            💾 Sauvegarder
+          </button>
+        </div>
       </header>
 
       <div className="app-content">
@@ -220,8 +298,7 @@ function App() {
             frames={frames}
             currentFrameIndex={currentFrameIndex}
             onFrameSelect={setCurrentFrameIndex}
-            onAddFrame={handleAddFrame}
-            onDeleteFrame={handleDeleteFrame}
+            onReorderFrames={handleReorderFrames}
           />
         </div>
 
@@ -230,6 +307,13 @@ function App() {
           <LEDMatrix
             matrix={frames[currentFrameIndex].matrix}
             onLEDToggle={handleLEDToggle}
+          />
+
+          <MatrixToolbar
+            onAdd={handleAddFrame}
+            onDuplicate={() => handleDuplicateFrame(currentFrameIndex)}
+            onDelete={handleDeleteFrame}
+            canDelete={frames.length > 1}
           />
 
           {/* Outils Flottants */}
@@ -262,10 +346,44 @@ function App() {
           <MemoryManagement
             config={memoryConfig}
             onChange={setMemoryConfig}
-            onGenerate={handleGenerate}
+            onGenerate={handleGenerateBinary}
             onExportJSON={handleSaveProject}
           />
         </div>
+        {/* Modal d'aide */}
+        <HelpModal isOpen={isHelpOpen} onClose={() => setIsHelpOpen(false)} />
+
+        {/* Dialog de confirmation de suppression */}
+        <ConfirmDialog
+          isOpen={confirmDeleteOpen}
+          title="Supprimer la frame ?"
+          message="Êtes-vous sûr de vouloir supprimer cette frame ? Cette action est irréversible."
+          onConfirm={confirmDelete}
+          onCancel={() => setConfirmDeleteOpen(false)}
+          confirmText="Supprimer"
+          cancelText="Annuler"
+        />
+
+        {/* Notification toast */}
+        {notification.show && (
+          <div style={{
+            position: 'fixed',
+            bottom: '20px',
+            right: '20px',
+            background: 'linear-gradient(135deg, #1a1f2e 0%, #13131a 100%)',
+            color: 'white',
+            padding: '16px 24px',
+            borderRadius: '12px',
+            border: '1px solid var(--color-border)',
+            boxShadow: '0 8px 24px rgba(0, 0, 0, 0.4)',
+            zIndex: 3000,
+            animation: 'slideInUp 0.3s ease-out',
+            fontSize: '14px',
+            fontWeight: 500
+          }}>
+            {notification.message}
+          </div>
+        )}
       </div>
     </div>
   );

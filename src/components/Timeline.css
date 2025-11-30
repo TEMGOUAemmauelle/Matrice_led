@@ -23,6 +23,7 @@
     border-radius: var(--radius-md);
     border: 1px solid var(--color-border);
     overflow-y: auto;
+    margin-bottom: 0;
 }
 
 .timeline-frame-box {
@@ -133,42 +134,13 @@
 }
 
 .timeline-frame-box.active .frame-number {
+
+
     color: white;
 }
 
-.timeline-add-btn,
-.timeline-delete-btn {
-    width: 100%;
-    height: 40px;
-    border-radius: var(--radius-sm);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: var(--font-size-lg);
-    padding: 0;
-    flex-shrink: 0;
-    margin-top: var(--spacing-sm);
-}
-
-.timeline-add-btn {
-    background: linear-gradient(135deg, var(--color-blue) 0%, var(--color-blue-hover) 100%);
-    border-color: var(--color-blue);
-    box-shadow: 0 4px 15px var(--color-blue-glow);
-}
-
-.timeline-add-btn:hover {
-    background: linear-gradient(135deg, var(--color-blue-hover) 0%, var(--color-blue-bright) 100%);
-    transform: translateY(-2px);
-}
-
-.timeline-delete-btn {
-    background: linear-gradient(135deg, var(--color-bg-tertiary) 0%, var(--color-bg-secondary) 100%);
-    border-color: var(--color-border);
-}
-
-.timeline-delete-btn:hover:not(:disabled) {
-    background: linear-gradient(135deg, var(--color-red) 0%, var(--color-red-hover) 100%);
-    border-color: var(--color-red);
-    box-shadow: 0 4px 15px var(--color-red-glow);
-    transform: translateY(-2px);
+.timeline-frame-box.dragging {
+    opacity: 0.5;
+    border: 2px dashed var(--color-blue);
+    transform: scale(0.95);
 }

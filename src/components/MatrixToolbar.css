@@ -1,0 +1,123 @@
+.matrix-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    padding: 4px;
+    margin-top: 16px;
+    gap: 12px;
+    width: 100%;
+}
+
+.toolbar-buttons-container {
+    display: flex;
+    gap: 12px;
+    background: rgba(26, 31, 46, 0.6);
+    padding: 8px 12px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.matrix-tool-btn {
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #1a1f2e;
+    color: var(--color-text-secondary);
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    font-size: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+/* Custom styled tooltip */
+.matrix-tool-btn::after {
+    content: attr(title);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) scale(0.9);
+    background: linear-gradient(135deg, #1a1f2e 0%, #13131a 100%);
+    color: var(--color-text-primary);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    z-index: 1000;
+}
+
+.matrix-tool-btn::before {
+    content: '';
+    position: absolute;
+    bottom: calc(100% + 2px);
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: #1a1f2e;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s;
+    z-index: 1000;
+}
+
+.matrix-tool-btn:hover::after,
+.matrix-tool-btn:hover::before {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+}
+
+.matrix-tool-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: white;
+}
+
+.matrix-tool-btn:active:not(:disabled) {
+    transform: scale(0.95);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.matrix-tool-btn.add:hover {
+    color: var(--color-blue);
+    border-color: var(--color-blue);
+    background: rgba(16, 185, 129, 0.1);
+}
+
+.matrix-tool-btn.duplicate:hover {
+    color: var(--color-cyan);
+    border-color: var(--color-cyan);
+    background: rgba(6, 182, 212, 0.1);
+}
+
+.matrix-tool-btn.delete:hover:not(:disabled) {
+    color: var(--color-red);
+    border-color: var(--color-red);
+    background: rgba(239, 68, 68, 0.1);
+}
+
+.matrix-tool-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #13131a;
+    box-shadow: none;
+    border-color: transparent;
+}
+
+.matrix-tool-btn:disabled::after,
+.matrix-tool-btn:disabled::before {
+    display: none;
+}
